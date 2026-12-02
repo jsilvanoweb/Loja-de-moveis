@@ -149,62 +149,7 @@ export function EditorialInspirationSection() {
 
   return (
     <section className="max-w-7xl mx-auto px-4 space-y-10 pt-2">
-      {/* 1. Três Cards Editoriais (Coleção Verão / Guia de Design / Novidades) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {EDITORIAL_CARDS.map((card) => (
-          <Link
-            key={card.id}
-            to={card.href}
-            className={`group relative overflow-hidden rounded-sm min-h-[188px] grid grid-cols-12 items-stretch transition-shadow hover:shadow-md ${
-              card.dark
-                ? 'bg-[#555f47] text-white'
-                : 'bg-[#ede6da] text-[#1e2720]'
-            }`}
-          >
-            <div className="col-span-7 p-6 flex flex-col justify-between z-10">
-              <div>
-                <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] opacity-90">
-                  {card.title}
-                </h3>
-                <p
-                  className={`mt-2.5 text-[15px] leading-snug font-normal ${
-                    card.dark ? 'text-stone-100/95' : 'text-[#2b332c]'
-                  }`}
-                >
-                  {card.subtitle}
-                </p>
-              </div>
-
-              <span
-                className={`mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-transform group-hover:translate-x-1 ${
-                  card.dark ? 'text-white' : 'text-[#1e2720]'
-                }`}
-              >
-                <span>{card.ctaLabel}</span>
-                <ArrowRight size={13} />
-              </span>
-            </div>
-
-            <div className="col-span-5 relative overflow-hidden">
-              <img
-                src={card.image}
-                alt={card.imageAlt}
-                loading="lazy"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-              />
-              <div
-                className={`absolute inset-y-0 left-0 w-10 bg-gradient-to-r ${
-                  card.dark
-                    ? 'from-[#555f47] to-transparent'
-                    : 'from-[#ede6da] to-transparent'
-                }`}
-              />
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      {/* 2. Galeria Estilizado por Você */}
+      {/* 1. Galeria Estilizado por Você */}
       <div className="space-y-4">
         <div>
           <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-[0.08em] text-[#1f2922]">
@@ -260,7 +205,7 @@ export function EditorialInspirationSection() {
         </div>
       </div>
 
-      {/* 3. Faixa Editorial de 5 Diferenciais acima do Rodapé */}
+      {/* 2. Faixa Editorial de 5 Diferenciais */}
       <div className="rounded-xl bg-[#f3efe6] border border-[#e7e0d2] px-5 sm:px-7 py-5">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
           {EDITORIAL_PILLARS.map((pillar) => {
@@ -282,6 +227,61 @@ export function EditorialInspirationSection() {
             );
           })}
         </div>
+      </div>
+
+      {/* 3. Três Cards Editoriais logo acima de O que nossos clientes dizem */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {EDITORIAL_CARDS.map((card) => (
+          <Link
+            key={card.id}
+            to={card.href}
+            className={`group relative overflow-hidden rounded-sm min-h-[188px] grid grid-cols-12 items-stretch transition-shadow hover:shadow-md ${
+              card.dark
+                ? 'bg-[#555f47] text-white'
+                : 'bg-[#ede6da] text-[#1e2720]'
+            }`}
+          >
+            <div className="col-span-7 p-6 flex flex-col justify-between z-10">
+              <div>
+                <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] opacity-90">
+                  {card.title}
+                </h3>
+                <p
+                  className={`mt-2.5 text-[15px] leading-snug font-normal ${
+                    card.dark ? 'text-stone-100/95' : 'text-[#2b332c]'
+                  }`}
+                >
+                  {card.subtitle}
+                </p>
+              </div>
+
+              <span
+                className={`mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition-transform group-hover:translate-x-1 ${
+                  card.dark ? 'text-white' : 'text-[#1e2720]'
+                }`}
+              >
+                <span>{card.ctaLabel}</span>
+                <ArrowRight size={13} />
+              </span>
+            </div>
+
+            <div className="col-span-5 relative overflow-hidden">
+              <img
+                src={card.image}
+                alt={card.imageAlt}
+                loading="lazy"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                className={`absolute inset-y-0 left-0 w-10 bg-gradient-to-r ${
+                  card.dark
+                    ? 'from-[#555f47] to-transparent'
+                    : 'from-[#ede6da] to-transparent'
+                }`}
+              />
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

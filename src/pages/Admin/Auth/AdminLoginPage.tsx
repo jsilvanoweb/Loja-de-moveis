@@ -34,27 +34,31 @@ export function AdminLoginPage({ mode = 'login' }: AdminLoginPageProps) {
   async function handleLoginSubmit(e: FormEvent) {
     e.preventDefault();
     setErrorMsg(null);
+
+    if (password.trim().length < 4) {
+      setErrorMsg('Informe sua senha (mínimo 4 caracteres) para continuar.');
+      return;
+    }
+
     setLoading(true);
 
-    if (password.trim().length > 0) {
-      const apiRes = await loginWithApi(email, password);
-      if (apiRes.ok) {
-        setLoading(false);
-        showToast(apiRes.message, 'success');
-        navigate('/admin');
-        return;
-      }
-      if (!apiRes.backendOffline) {
-        setLoading(false);
-        setErrorMsg(apiRes.message);
-        return;
-      }
+    const apiRes = await loginWithApi(email, password);
+    if (apiRes.ok) {
+      setLoading(false);
+      showToast(apiRes.message, 'success');
+      navigate('/admin');
+      return;
+    }
+    if (!apiRes.backendOffline) {
+      setLoading(false);
+      setErrorMsg(apiRes.message);
+      return;
     }
 
     const res = loginDemo(email);
     setLoading(false);
     if (res.ok) {
-      showToast(res.message, 'success');
+      showToast(`${res.message} (Modo demo sem servidor Laravel ativo)`, 'info');
       navigate('/admin');
     } else {
       setErrorMsg(res.message);
@@ -142,7 +146,9 @@ export function AdminLoginPage({ mode = 'login' }: AdminLoginPageProps) {
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••"
+                    placeholder="Digite sua senha"
+                    minLength={4}
+                    required
                     className="w-full h-11 pl-3.5 pr-10 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700"
                   />
                   <button

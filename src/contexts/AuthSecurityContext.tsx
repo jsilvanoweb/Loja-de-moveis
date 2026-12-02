@@ -123,7 +123,7 @@ export function AuthenticationProvider({ children }: { children: ReactNode }) {
           ?.response?.status;
         const msg = (err as { response?: { data?: { message?: string } } })?.response?.data
           ?.message;
-        if (!status) {
+        if (!status || [404, 405, 502, 503, 504].includes(status)) {
           return {
             ok: false,
             backendOffline: true,

@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "MeuLar Móveis API v1",
+    "description": "Coleção oficial de endpoints da API Laravel + Sanctum da plataforma MeuLar Móveis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "webhookSecret", "value": "dev-webhook-secret" }
+  ],
+  "item": [
+    {
+      "name": "01. Saúde e Storefront Público",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Storefront Bootstrap",
+          "request": { "method": "GET", "url": "{{baseUrl}}/store/bootstrap" }
+        },
+        {
+          "name": "Listar Categorias",
+          "request": { "method": "GET", "url": "{{baseUrl}}/categories" }
+        },
+        {
+          "name": "Listar Produtos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products?per_page=12" }
+        },
+        {
+          "name": "Cotação de Frete",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"zip_code\": \"01310-100\",\n  \"weight_kg\": 45,\n  \"subtotal_cents\": 249000\n}"
+            },
+            "url": "{{baseUrl}}/logistics/quote"
+          }
+        },
+        {
+          "name": "Validar Cupom",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"BEMVINDO10\",\n  \"subtotal_cents\": 249000,\n  \"shipping_cents\": 12000\n}"
+            },
+            "url": "{{baseUrl}}/coupons/validate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Autenticação & Sessões",
+      "item": [
+        {
+          "name": "Login (Bearer Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) { pm.collectionVariables.set('token', json.data.token); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@meularmoveis.com.br\",\n  \"password\": \"Demo@2026!\",\n  \"issue_token\": true\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Perfil Autenticado (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Pedidos, Pagamentos & Estoque",
+      "item": [
+        {
+          "name": "Criar Pedido (Idempotente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "chk-postman-001" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"delivery_type\": \"own_delivery\",\n  \"payment_method_code\": \"pix\",\n  \"coupon_code\": \"BEMVINDO10\",\n  \"items\": [{ \"product_id\": 1, \"quantity\": 1 }]\n}"
+            },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "Listar Pedidos (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "Confirmar Pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"fee_amount_cents\": 1500\n}" },
+            "url": "{{baseUrl}}/payments/1/confirm"
+          }
+        },
+        {
+          "name": "Posição de Estoque",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/inventory"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Financeiro, BI, RBAC & WhatsApp",
+      "item": [
+        {
+          "name": "Dashboard Financeiro",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/finance/dashboard"
+          }
+        },
+        {
+          "name": "Relatório Executivo BI",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/executive"
+          }
+        },
+        {
+          "name": "Logs de Auditoria",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/audit-logs"
+          }
+        },
+        {
+          "name": "Conversas WhatsApp",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/whatsapp/conversations"
+          }
+        }
+      ]
+    }
+  ]
+}

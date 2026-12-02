@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-950: #0a2a19;
+  --color-brand-900: #103b24;
+  --color-brand-800: #164b2e;
+  --color-brand-700: #1f603d;
+  --color-brand-600: #29784d;
+  --color-brand-100: #e9f2ec;
+  --color-brand-50: #f4f8f5;
+
+  --color-gold-500: #e5b528;
+  --color-gold-400: #f0c742;
+  --color-gold-100: #fcf5dc;
+
+  --color-wood-600: #875832;
+  --color-wood-500: #9f6d43;
+  --color-wood-200: #e8dccd;
+
+  --color-cream-50: #faf8f5;
+  --color-cream-100: #f4f0e9;
+  --color-cream-200: #ebe4d8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #faf8f5;
+    color: #1b241f;
+    overflow-x: hidden;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Barra de rolagem discreta e fluida para a sidebar administrativa */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 179, 106, 0.35) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(216, 179, 106, 0.28);
+  border-radius: 9999px;
+}
+.sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(216, 179, 106, 0.55);
+}

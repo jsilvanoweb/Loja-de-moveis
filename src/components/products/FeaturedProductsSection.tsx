@@ -1,0 +1,75 @@
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight, Flame } from 'lucide-react';
+import type { Product } from '../../types';
+import { ProductCard } from './ProductCard';
+
+interface FeaturedProductsSectionProps {
+  products: Product[];
+}
+
+export function FeaturedProductsSection({ products }: FeaturedProductsSectionProps) {
+  const [startIndex, setStartIndex] = useState(0);
+  const visibleCount = 4;
+
+  if (products.length === 0) return null;
+
+  const canNavigate = products.length > visibleCount;
+
+  function handlePrev() {
+    setStartIndex((prev) => (prev - 1 + products.length) % products.length);
+  }
+
+  function handleNext() {
+    setStartIndex((prev) => (prev + 1) % products.length);
+  }
+
+  const displayedProducts = Array.from({
+    length: Math.min(visibleCount, products.length),
+  }).map((_, offset) => products[(startIndex + offset) % products.length]);
+
+  return (
+    <section className="max-w-7xl mx-auto px-4">
+      {/* Cabeçalho da seção */}
+      <div className="flex items-center gap-4 mb-6">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+            <Flame size={17} className="fill-amber-500 text-amber-500" />
+          </span>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900">
+            Produtos em Destaque
+          </h2>
+        </div>
+
+        <div className="h-px bg-stone-200 flex-1 hidden sm:block" />
+
+        {canNavigate && (
+          <div className="flex items-center gap-1.5 ml-auto shrink-0">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Produtos anteriores"
+              className="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-brand-50 text-stone-700 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Próximos produtos"
+              className="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-brand-50 text-stone-700 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Grade 4 colunas */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {displayedProducts.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
+    </section>
+  );
+}

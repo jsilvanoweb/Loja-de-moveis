@@ -1,0 +1,8 @@
+# Proteção defensiva caso o Document Root da hospedagem aponte acidentalmente para /backend em vez de /backend/public
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^\.env - [F,L]
+  RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)/ - [F,L]
+</IfModule>
+
+Options -Indexes

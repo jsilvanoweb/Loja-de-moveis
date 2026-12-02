@@ -223,8 +223,8 @@ export function SectionRenderer({
                     key={benefit.id}
                     className="flex flex-col items-center text-center px-4 py-4 sm:py-5"
                   >
-                    <div className="w-9 h-9 rounded-full bg-brand-50 text-brand-900 flex items-center justify-center mb-2">
-                      <Icon size={19} />
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-brand-50 text-brand-900 flex items-center justify-center mb-2.5">
+                      <Icon size={28} strokeWidth={2.1} />
                     </div>
                     <h3 className="text-xs sm:text-sm font-bold text-stone-900">
                       {benefit.title}

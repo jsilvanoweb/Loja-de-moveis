@@ -5,6 +5,7 @@ import {
 } from '../../hooks/useStoreQueries';
 import { useStoreAppearance } from '../../components/appearance/ThemeProvider';
 import { SectionRenderer } from '../../components/appearance/SectionRenderer';
+import { EditorialInspirationSection } from '../../components/common/EditorialInspirationSection';
 
 export function HomePage() {
   const { config } = useStoreAppearance();
@@ -26,6 +27,9 @@ export function HomePage() {
           testimonials={testimonials}
         />
       ))}
+
+      {/* Seção editorial de inspiração perto do rodapé */}
+      <EditorialInspirationSection />
     </div>
   );
 }

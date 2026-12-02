@@ -1,4 +1,4 @@
-import { BedDouble, Sofa } from 'lucide-react';
+import { BedDouble, Sofa, Utensils } from 'lucide-react';
 import {
   useCategoriesQuery,
   useProductsQuery,
@@ -25,6 +25,11 @@ export function HomePage() {
 
   const livingRoomProducts = products.filter((p) =>
     ['sofas', 'poltronas', 'salas'].includes(p.categorySlug)
+  );
+  const diningAndTableProducts = products.filter(
+    (p) =>
+      p.categorySlug === 'mesas-e-cadeiras' ||
+      ['prod-7', 'prod-9', 'prod-8'].includes(p.id)
   );
   const bedroomAndHomeOfficeProducts = products.filter((p) =>
     ['quartos', 'guarda-roupas', 'camas', 'escritorios', 'decoracao'].includes(
@@ -53,15 +58,27 @@ export function HomePage() {
             />
           )}
 
-          {section.type === 'secondary_banner' &&
-            bedroomAndHomeOfficeProducts.length > 0 && (
-              <FeaturedProductsSection
-                title="Quartos, Home Office & Decor"
-                icon={<BedDouble size={17} className="text-brand-900" />}
-                viewAllHref="/produtos?categoria=quartos"
-                products={bedroomAndHomeOfficeProducts}
-              />
-            )}
+          {section.type === 'secondary_banner' && (
+            <>
+              {diningAndTableProducts.length > 0 && (
+                <FeaturedProductsSection
+                  title="Mesas & Sala de Jantar"
+                  icon={<Utensils size={17} className="text-brand-900" />}
+                  viewAllHref="/produtos?categoria=mesas-e-cadeiras"
+                  products={diningAndTableProducts}
+                />
+              )}
+
+              {bedroomAndHomeOfficeProducts.length > 0 && (
+                <FeaturedProductsSection
+                  title="Quartos, Home Office & Decor"
+                  icon={<BedDouble size={17} className="text-brand-900" />}
+                  viewAllHref="/produtos?categoria=quartos"
+                  products={bedroomAndHomeOfficeProducts}
+                />
+              )}
+            </>
+          )}
         </div>
       ))}
 

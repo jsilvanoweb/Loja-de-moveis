@@ -5,14 +5,13 @@ import {
   Eye,
   EyeOff,
   Info,
-  KeyRound,
   Lock,
-  ShieldCheck,
 } from 'lucide-react';
 import { useAdminAuthentication } from '../../../contexts/AuthSecurityContext';
 import { AppearanceService } from '../../../services/appearanceService';
 import { BackendAuthApi } from '../../../services/backendApiClient';
 import { useToast } from '../../../contexts/ToastContext';
+import logoDpHomeImg from '../../../assets/images/logo-dp-home.jpg';
 
 interface AdminLoginPageProps {
   mode?: 'login' | 'forgot-password';
@@ -82,20 +81,19 @@ export function AdminLoginPage({ mode = 'login' }: AdminLoginPageProps) {
     <div className="min-h-screen bg-[#f4f5f3] flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-3xl border border-stone-200 shadow-xl overflow-hidden">
         <div
-          className="p-6 text-white text-center space-y-1.5"
+          className="p-6 text-white text-center space-y-2.5"
           style={{ backgroundColor: appearance.colors.primaryDark }}
         >
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-white/15 flex items-center justify-center">
-            {mode === 'forgot-password' ? (
-              <KeyRound size={24} className="text-gold-400" />
-            ) : (
-              <ShieldCheck size={24} className="text-gold-400" />
-            )}
+          <div className="w-[74px] h-[88px] mx-auto rounded-lg bg-white shadow-md overflow-hidden flex items-center justify-center">
+            <img
+              src={appearance.brand.mainLogo || logoDpHomeImg}
+              alt={appearance.brand.logoAltText || appearance.brand.storeName}
+              className="w-full h-full object-contain scale-[1.06]"
+            />
           </div>
-          <h1 className="text-xl font-extrabold">{appearance.brand.storeName}</h1>
-          <p className="text-xs text-emerald-100/80">
+          <p className="text-xs font-medium text-emerald-100/90">
             {mode === 'forgot-password'
-              ? 'Recuperação de Senha Administrativa (Demo)'
+              ? 'Recuperação de Senha Administrativa'
               : 'Acesso ao Painel Administrativo'}
           </p>
         </div>
@@ -104,7 +102,7 @@ export function AdminLoginPage({ mode = 'login' }: AdminLoginPageProps) {
           <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-start gap-2.5 text-[11px] text-amber-950">
             <Info size={16} className="text-amber-700 shrink-0 mt-0.5" />
             <span>
-              <strong>Interface Demonstrativa (Sem Autenticação Real):</strong> Senhas digitadas não são validadas nem armazenadas no navegador. A autenticação definitiva utilizará Laravel Sanctum com hash no servidor.
+              <strong>Autenticação Segura (Laravel Sanctum):</strong> Utilize suas credenciais cadastradas no servidor. Caso a API local esteja desligada, o modo demonstrativo offline é ativado automaticamente.
             </span>
           </div>
 
@@ -137,7 +135,7 @@ export function AdminLoginPage({ mode = 'login' }: AdminLoginPageProps) {
 
               <div>
                 <label className="block text-xs font-bold text-stone-700 mb-1">
-                  Senha (Apenas Visual / Demo)
+                  Senha
                 </label>
                 <div className="relative">
                   <input
@@ -182,7 +180,7 @@ export function AdminLoginPage({ mode = 'login' }: AdminLoginPageProps) {
                 className="w-full h-11 rounded-xl bg-brand-900 hover:bg-brand-800 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Lock size={16} />
-                <span>{loading ? 'Abrindo sessão demo...' : 'Entrar no Painel (Demo)'}</span>
+                <span>{loading ? 'Autenticando...' : 'Entrar no Painel'}</span>
               </button>
 
               {/* Seletor rápido de perfil para testar permissões */}

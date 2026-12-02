@@ -22,8 +22,9 @@ backend/database/*.sqlite-journal
 backend/public/storage
 backend/public/hot
 
-# Logs & OS artifacts
+# Logs, TS caches & OS artifacts
 *.log
+*.tsbuildinfo
 npm-debug.log*
 .DS_Store
 Thumbs.db

@@ -10,7 +10,7 @@ export function AdminLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[#f6f3eb] text-[#18241e]">
+    <div className="min-h-screen flex max-w-full overflow-x-clip bg-[#f6f3eb] text-[#18241e]">
       <AdminSidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
@@ -24,7 +24,7 @@ export function AdminLayout() {
           onToggleDesktopSidebar={() => setSidebarCollapsed((prev) => !prev)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:px-7 lg:py-6 max-w-[1600px] w-full mx-auto">
+        <main className="flex-1 min-w-0 p-3.5 sm:p-6 lg:px-7 lg:py-6 max-w-[1600px] w-full mx-auto">
           <ProtectedRoute>
             <Outlet />
           </ProtectedRoute>

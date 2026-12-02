@@ -30,12 +30,12 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
   return (
     <section className="max-w-7xl mx-auto px-4">
       {/* Cabeçalho da seção */}
-      <div className="flex items-center gap-4 mb-6">
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-6">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
             <Flame size={17} className="fill-amber-500 text-amber-500" />
           </span>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900">
+          <h2 className="text-lg sm:text-2xl font-extrabold text-stone-900">
             Produtos em Destaque
           </h2>
         </div>
@@ -65,7 +65,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
       </div>
 
       {/* Grade 4 colunas */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {displayedProducts.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

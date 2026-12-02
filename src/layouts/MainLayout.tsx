@@ -32,7 +32,7 @@ export function MainLayout({ children }: MainLayoutProps) {
 
   return (
     <ThemeProvider mode={isDraftPreview ? 'draft' : 'published'}>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col max-w-full overflow-x-clip">
         {settings.storeOperation.operationalStatus === 'temp_closed' && (
           <div className="bg-stone-900 text-amber-300 text-xs font-semibold py-2 px-4 text-center border-b border-amber-500/30">
             {settings.storeOperation.closedNoticeMessage}

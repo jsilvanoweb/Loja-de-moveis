@@ -28,12 +28,15 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
     background-color: #faf8f5;
     color: #1b241f;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
   }
 }
 

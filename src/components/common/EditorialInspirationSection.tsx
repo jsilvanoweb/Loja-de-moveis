@@ -151,13 +151,33 @@ export function EditorialInspirationSection() {
     <section className="max-w-7xl mx-auto px-4 space-y-10 pt-2">
       {/* 1. Galeria Estilizado por Você */}
       <div className="space-y-4">
-        <div>
-          <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-[0.08em] text-[#1f2922]">
-            ESTILIZADO POR VOCÊ
-          </h2>
-          <p className="text-xs sm:text-[13px] text-stone-600 mt-0.5">
-            Casas reais. Inspiração real.
-          </p>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-sm sm:text-base font-extrabold uppercase tracking-[0.08em] text-[#1f2922]">
+              ESTILIZADO POR VOCÊ
+            </h2>
+            <p className="text-xs sm:text-[13px] text-stone-600 mt-0.5">
+              Casas reais. Inspiração real.
+            </p>
+          </div>
+          <div className="flex sm:hidden items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Ambientes anteriores"
+              className="w-8 h-8 rounded-full border border-stone-200 bg-white text-stone-700 flex items-center justify-center cursor-pointer"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Próximos ambientes"
+              className="w-8 h-8 rounded-full border border-stone-200 bg-white text-stone-700 flex items-center justify-center cursor-pointer"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
         </div>
 
         <div className="relative">
@@ -165,12 +185,12 @@ export function EditorialInspirationSection() {
             type="button"
             onClick={handlePrev}
             aria-label="Ambientes anteriores"
-            className="hidden sm:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-stone-200 text-stone-700 shadow-md items-center justify-center transition-all cursor-pointer"
+            className="hidden sm:flex absolute sm:-left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-stone-200 text-stone-700 shadow-md items-center justify-center transition-all cursor-pointer"
           >
             <ChevronLeft size={18} />
           </button>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
             {visiblePhotos.map((photo, index) => (
               <Link
                 key={`${photo.id}-${index}`}
@@ -198,7 +218,7 @@ export function EditorialInspirationSection() {
             type="button"
             onClick={handleNext}
             aria-label="Próximos ambientes"
-            className="hidden sm:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-stone-200 text-stone-700 shadow-md items-center justify-center transition-all cursor-pointer"
+            className="hidden sm:flex absolute sm:-right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-stone-200 text-stone-700 shadow-md items-center justify-center transition-all cursor-pointer"
           >
             <ChevronRight size={18} />
           </button>
@@ -206,8 +226,8 @@ export function EditorialInspirationSection() {
       </div>
 
       {/* 2. Faixa Editorial de 5 Diferenciais */}
-      <div className="rounded-xl bg-[#f3efe6] border border-[#e7e0d2] px-5 sm:px-7 py-5">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+      <div className="rounded-xl bg-[#f3efe6] border border-[#e7e0d2] px-4 sm:px-7 py-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
           {EDITORIAL_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
@@ -235,13 +255,13 @@ export function EditorialInspirationSection() {
           <Link
             key={card.id}
             to={card.href}
-            className={`group relative overflow-hidden rounded-sm min-h-[188px] grid grid-cols-12 items-stretch transition-shadow hover:shadow-md ${
+            className={`group relative overflow-hidden rounded-sm min-h-[164px] sm:min-h-[188px] grid grid-cols-12 items-stretch transition-shadow hover:shadow-md ${
               card.dark
                 ? 'bg-[#555f47] text-white'
                 : 'bg-[#ede6da] text-[#1e2720]'
             }`}
           >
-            <div className="col-span-7 p-6 flex flex-col justify-between z-10">
+            <div className="col-span-7 p-4 sm:p-6 flex flex-col justify-between z-10 min-w-0">
               <div>
                 <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] opacity-90">
                   {card.title}

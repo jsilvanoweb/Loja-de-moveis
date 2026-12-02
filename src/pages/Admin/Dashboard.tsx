@@ -424,7 +424,7 @@ export function Dashboard() {
       {/* Linha 2: Faturamento e Vendas (8 col) + Insights da Loja (4 col) */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-4">
         {/* Gráfico Principal */}
-        <div className="xl:col-span-8 bg-white rounded-2xl border border-[#e7e1d3] p-5 shadow-2xs flex flex-col">
+        <div className="xl:col-span-8 min-w-0 overflow-hidden bg-white rounded-2xl border border-[#e7e1d3] p-4 sm:p-5 shadow-2xs flex flex-col">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div className="flex items-start gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-[#f7f2e4] text-[#b8892d] flex items-center justify-center shrink-0 mt-0.5">
@@ -651,17 +651,17 @@ export function Dashboard() {
       {/* Linha 3: 3 Cards Inferiores */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Produtos mais vendidos */}
-        <div className="bg-white rounded-2xl border border-[#e7e1d3] p-5 shadow-2xs">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <Trophy size={16} className="text-[#c5983c]" />
-              <h2 className="text-[14px] font-extrabold text-[#16271d]">
+        <div className="min-w-0 overflow-hidden bg-white rounded-2xl border border-[#e7e1d3] p-4 sm:p-5 shadow-2xs">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2 min-w-0">
+              <Trophy size={16} className="text-[#c5983c] shrink-0" />
+              <h2 className="text-[14px] font-extrabold text-[#16271d] truncate">
                 Produtos mais vendidos
               </h2>
             </div>
             <Link
               to="/admin/produtos"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9a7830] hover:text-[#163826]"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9a7830] hover:text-[#163826] shrink-0"
             >
               <span>Ver todos</span>
               <ArrowRight size={12} />
@@ -670,20 +670,23 @@ export function Dashboard() {
 
           <div className="divide-y divide-[#f1ece0]">
             {TOP_SELLING_PRODUCTS.map((prod) => (
-              <div key={prod.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+              <div key={prod.id} className="flex items-center gap-2.5 sm:gap-3 py-2.5 first:pt-0 last:pb-0">
                 <img
                   src={prod.image}
                   alt={prod.name}
-                  className="w-12 h-10 rounded-lg object-cover border border-[#ebe5d6] shrink-0"
+                  className="w-11 h-9 sm:w-12 sm:h-10 rounded-lg object-cover border border-[#ebe5d6] shrink-0"
                 />
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-bold text-[#16271d] truncate">{prod.name}</p>
-                  <p className="text-[11px] text-stone-500">{prod.category}</p>
+                  <p className="text-[11px] text-stone-500 truncate">
+                    {prod.category}
+                    <span className="sm:hidden"> • {prod.sales} vendas</span>
+                  </p>
                 </div>
-                <span className="text-xs font-semibold text-stone-700 whitespace-nowrap">
+                <span className="hidden sm:inline text-xs font-semibold text-stone-700 whitespace-nowrap">
                   {prod.sales} vendas
                 </span>
-                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#e8f6ec] text-[#1f753e] text-[10px] font-bold whitespace-nowrap">
+                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#e8f6ec] text-[#1f753e] text-[10px] font-bold whitespace-nowrap shrink-0">
                   <ArrowUpRight size={10} />
                   {prod.growth}
                 </span>
@@ -693,17 +696,17 @@ export function Dashboard() {
         </div>
 
         {/* Pedidos recentes */}
-        <div className="bg-white rounded-2xl border border-[#e7e1d3] p-5 shadow-2xs">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <ShoppingCart size={16} className="text-[#b8892d]" />
-              <h2 className="text-[14px] font-extrabold text-[#16271d]">
+        <div className="min-w-0 overflow-hidden bg-white rounded-2xl border border-[#e7e1d3] p-4 sm:p-5 shadow-2xs">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2 min-w-0">
+              <ShoppingCart size={16} className="text-[#b8892d] shrink-0" />
+              <h2 className="text-[14px] font-extrabold text-[#16271d] truncate">
                 Pedidos recentes
               </h2>
             </div>
             <Link
               to="/admin/pedidos"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9a7830] hover:text-[#163826]"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9a7830] hover:text-[#163826] shrink-0"
             >
               <span>Ver todos</span>
               <ArrowRight size={12} />
@@ -716,25 +719,29 @@ export function Dashboard() {
                 key={ord.code}
                 className="flex items-center justify-between gap-2 py-2.5 first:pt-0 last:pb-0 text-xs"
               >
-                <span className="font-bold text-[#16271d] min-w-[74px]">{ord.code}</span>
-                <span className="text-[11px] text-stone-500 truncate">{ord.time}</span>
-                <span className="font-bold text-[#16271d] whitespace-nowrap">
-                  {formatCurrencyBRL(ord.total)}
-                </span>
-                <span
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${getOrderStatusBadgeClass(
-                    ord.status
-                  )}`}
-                >
-                  {ord.status}
-                </span>
+                <div className="min-w-0 sm:flex sm:items-center sm:gap-3">
+                  <span className="font-bold text-[#16271d] sm:min-w-[74px] block">{ord.code}</span>
+                  <span className="text-[10px] sm:text-[11px] text-stone-500 truncate block">{ord.time}</span>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-bold text-[#16271d] whitespace-nowrap">
+                    {formatCurrencyBRL(ord.total)}
+                  </span>
+                  <span
+                    className={`px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${getOrderStatusBadgeClass(
+                      ord.status
+                    )}`}
+                  >
+                    {ord.status}
+                  </span>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Vendas por região */}
-        <div className="bg-white rounded-2xl border border-[#e7e1d3] p-5 shadow-2xs">
+        <div className="min-w-0 overflow-hidden bg-white rounded-2xl border border-[#e7e1d3] p-4 sm:p-5 shadow-2xs">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <MapPin size={16} className="text-[#8d8150]" />

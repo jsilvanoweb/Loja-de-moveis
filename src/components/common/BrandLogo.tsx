@@ -25,11 +25,11 @@ export function BrandLogo({ variant = 'dark', floating = false, className = '' }
     >
       {customLogoSrc ? (
         floating ? (
-          <span className="inline-block overflow-hidden rounded-md bg-white shadow-md shrink-0">
+          <span className="inline-block overflow-hidden rounded-md bg-white shadow-sm lg:shadow-md shrink-0">
             <img
               src={customLogoSrc}
               alt={brand.logoAltText || brand.storeName}
-              className="h-[82px] sm:h-[100px] w-auto max-w-[125px] object-contain scale-[1.07] transition-transform duration-200 group-hover:scale-[1.11]"
+              className="h-11 sm:h-12 lg:h-[100px] w-auto max-w-[115px] lg:max-w-[125px] object-contain scale-[1.07] transition-transform duration-200 group-hover:scale-[1.11]"
             />
           </span>
         ) : (

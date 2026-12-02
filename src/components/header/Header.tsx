@@ -174,20 +174,17 @@ export function Header() {
         <div
           className={`max-w-7xl mx-auto px-4 ${paddingClass} flex items-center justify-between gap-4`}
         >
-          <div
-            className={`flex items-center gap-3 ${header.logoPlacement === 'center' ? 'lg:flex-1' : ''
-              }`}
-          >
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-brand-900 hover:bg-brand-50 transition-colors"
+              className="lg:hidden p-1.5 sm:p-2 rounded-lg text-brand-900 hover:bg-brand-50 transition-colors shrink-0"
               aria-label="Abrir menu"
             >
-              <Menu size={24} />
+              <Menu size={22} />
             </button>
-            <div className="relative h-10 sm:h-11 w-[74px] sm:w-[90px] shrink-0 flex items-start">
-              <BrandLogo floating className="relative z-40 -mt-3 sm:-mt-3.5" />
+            <div className="relative h-11 lg:h-11 w-auto lg:w-[90px] shrink-0 flex items-center lg:items-start">
+              <BrandLogo floating className="relative z-40 lg:-mt-3.5" />
             </div>
           </div>
 

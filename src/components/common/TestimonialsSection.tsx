@@ -27,10 +27,10 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
   return (
     <section className="max-w-7xl mx-auto px-4">
       {/* Cabeçalho da seção */}
-      <div className="flex items-center gap-4 mb-6">
-        <div className="flex items-center gap-2 shrink-0">
-          <MessageSquareQuote size={20} className="text-brand-800" />
-          <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-6">
+        <div className="flex items-center gap-2 min-w-0">
+          <MessageSquareQuote size={20} className="text-brand-800 shrink-0" />
+          <h2 className="text-lg sm:text-2xl font-extrabold text-stone-900">
             O que nossos clientes dizem
           </h2>
         </div>
@@ -56,20 +56,20 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
       </div>
 
       {/* Cards de avaliações */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
         {ordered.map((item) => (
           <article
             key={item.id}
-            className="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs hover:shadow-md transition-shadow flex items-center gap-4"
+            className="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-5 shadow-xs hover:shadow-md transition-shadow flex items-center gap-3.5 sm:gap-4 min-w-0"
           >
             <img
               src={item.avatar}
               alt={item.name}
               loading="lazy"
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 ring-2 ring-brand-100"
+              className="w-14 h-14 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 ring-2 ring-brand-100"
             />
-            <div className="min-w-0">
-              <p className="text-xs sm:text-sm text-stone-700 italic leading-relaxed">
+            <div className="min-w-0 flex-1">
+              <p className="text-xs sm:text-sm text-stone-700 italic leading-relaxed break-words">
                 "{item.comment}"
               </p>
               <p className="mt-2 text-sm font-bold text-stone-900">{item.name}</p>

@@ -113,27 +113,27 @@ export function HeroBanner({ slides }: HeroBannerProps) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#f7f2eb]/95 via-[#f7f2eb]/75 sm:via-[#f7f2eb]/55 to-transparent" />
 
         {/* Conteúdo principal */}
-        <div className="relative h-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between">
+        <div className="relative h-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 flex items-center justify-between">
           <div className="max-w-lg z-10 pb-8 sm:pb-10">
-            <span className="inline-block text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-stone-600 mb-2.5">
+            <span className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.18em] sm:tracking-[0.2em] uppercase text-stone-600 mb-2">
               {current.eyebrow}
             </span>
             <h1
-              className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brand-900 leading-[1.06] tracking-tight"
+              className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-brand-900 leading-[1.08] tracking-tight break-words"
               style={{ fontFamily: config.typography.headingFont }}
             >
               {current.titleLine1}
               <br />
               {current.titleLine2}
             </h1>
-            <p className="mt-3.5 text-sm sm:text-base lg:text-lg text-stone-700 max-w-sm leading-relaxed font-medium">
+            <p className="mt-3 sm:mt-3.5 text-sm sm:text-base lg:text-lg text-stone-700 max-w-sm leading-relaxed font-medium">
               {current.subtitle}
             </p>
             {current.ctaLabel && (
-              <div className="mt-6">
+              <div className="mt-5 sm:mt-6">
                 <Link
                   to={sanitizeHref(current.ctaHref)}
-                  className="inline-flex items-center gap-2.5 bg-brand-900 hover:bg-brand-800 text-white px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold shadow-lg shadow-brand-900/20 transition-all hover:translate-y-[-1px]"
+                  className="inline-flex items-center gap-2.5 bg-brand-900 hover:bg-brand-800 text-white px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-sm sm:text-base font-semibold shadow-lg shadow-brand-900/20 transition-all hover:translate-y-[-1px]"
                   style={{
                     backgroundColor: config.colors.button,
                     color: config.colors.buttonText,
@@ -162,14 +162,14 @@ export function HeroBanner({ slides }: HeroBannerProps) {
           )}
         </div>
 
-        {/* Setas do Carrossel */}
+        {/* Setas do Carrossel (Desktop/Tablet) */}
         {slides.length > 1 && carousel.showArrows && (
           <>
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Banner anterior"
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-brand-900 shadow-md flex items-center justify-center transition-all cursor-pointer z-20"
+              className="hidden sm:flex absolute left-4 lg:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-brand-900 shadow-md items-center justify-center transition-all cursor-pointer z-20"
             >
               <ChevronLeft size={20} />
             </button>
@@ -177,7 +177,7 @@ export function HeroBanner({ slides }: HeroBannerProps) {
               type="button"
               onClick={handleNext}
               aria-label="Próximo banner"
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-brand-900 shadow-md flex items-center justify-center transition-all cursor-pointer z-20"
+              className="hidden sm:flex absolute right-4 lg:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-brand-900 shadow-md items-center justify-center transition-all cursor-pointer z-20"
             >
               <ChevronRight size={20} />
             </button>
